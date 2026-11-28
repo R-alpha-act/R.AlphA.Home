@@ -34,7 +34,7 @@ jobs:
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
 
       - name: Check versions per platform
         id: check
@@ -150,12 +150,12 @@ jobs:
 
       - name: Checkout repository
         if: steps.version_check.outputs.skip != 'true'
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
 
       - name: Setup R ${{ matrix.r-version }}
         if: steps.version_check.outputs.skip != 'true'
         timeout-minutes: 5
-        uses: r-lib/actions/setup-r@v2
+        uses: r-lib/actions/setup-r@f9a764fea8d5c63df6ef9a5c7795bf7deb5d7e05 # v2
         with:
           r-version: ${{ matrix.r-version }}
           use-public-rspm: true
@@ -177,7 +177,7 @@ jobs:
 
       - name: Upload artifact
         if: steps.version_check.outputs.skip != 'true'
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: windows-R${{ matrix.r-version }}
           path: "*.zip"
@@ -185,7 +185,7 @@ jobs:
 
       - name: Upload CRAN cache (for mirror)
         if: steps.version_check.outputs.skip != 'true'
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: cran-cache-windows-R${{ matrix.r-version }}
           path: cran_cache/*.zip
@@ -231,12 +231,12 @@ jobs:
 
       - name: Checkout repository
         if: steps.version_check.outputs.skip != 'true'
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
 
       - name: Setup R ${{ matrix.r-version }}
         if: steps.version_check.outputs.skip != 'true'
         timeout-minutes: 5
-        uses: r-lib/actions/setup-r@v2
+        uses: r-lib/actions/setup-r@f9a764fea8d5c63df6ef9a5c7795bf7deb5d7e05 # v2
         with:
           r-version: ${{ matrix.r-version }}
           use-public-rspm: true
@@ -259,7 +259,7 @@ jobs:
 
       - name: Upload artifact
         if: steps.version_check.outputs.skip != 'true'
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: macos-arm-R${{ matrix.r-version }}
           path: "*.tgz"
@@ -267,7 +267,7 @@ jobs:
 
       - name: Upload CRAN cache (for mirror)
         if: steps.version_check.outputs.skip != 'true'
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: cran-cache-macos-arm-R${{ matrix.r-version }}
           path: cran_cache/*.tgz
@@ -313,12 +313,12 @@ jobs:
 
       - name: Checkout repository
         if: steps.version_check.outputs.skip != 'true'
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
 
       - name: Setup R ${{ matrix.r-version }}
         if: steps.version_check.outputs.skip != 'true'
         timeout-minutes: 5
-        uses: r-lib/actions/setup-r@v2
+        uses: r-lib/actions/setup-r@f9a764fea8d5c63df6ef9a5c7795bf7deb5d7e05 # v2
         with:
           r-version: ${{ matrix.r-version }}
           use-public-rspm: true
@@ -341,7 +341,7 @@ jobs:
 
       - name: Upload artifact
         if: steps.version_check.outputs.skip != 'true'
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: macos-intel-R${{ matrix.r-version }}
           path: "*.tgz"
@@ -349,7 +349,7 @@ jobs:
 
       - name: Upload CRAN cache (for mirror)
         if: steps.version_check.outputs.skip != 'true'
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: cran-cache-macos-intel-R${{ matrix.r-version }}
           path: cran_cache/*.tgz
@@ -373,13 +373,13 @@ jobs:
 
     steps:
       - name: Download all artifacts
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
         with:
           path: artifacts/
 
       - name: Setup R
         timeout-minutes: 5
-        uses: r-lib/actions/setup-r@v2
+        uses: r-lib/actions/setup-r@f9a764fea8d5c63df6ef9a5c7795bf7deb5d7e05 # v2
         with:
           r-version: '4.4'
           use-public-rspm: true
